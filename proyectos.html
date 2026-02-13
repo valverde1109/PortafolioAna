@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVO COMPLETO | NOIR ARCH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div class="preloader" id="preloader">
+        <div class="loader-content">
+            <span class="loader-text">Cargando Archivo</span>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+            <span class="loader-percentage">0%</span>
+        </div>
+    </div>
+    
+    <div class="cursor-light"></div>
+
+    <div class="static-background bg-proyectos"></div>
+    <div class="bg-overlay"></div> 
+    <div class="bg-lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+
+    <a href="index.html" class="floating-pill pos-left visible" id="floatLeft">
+        <img src="img/logopau2.png" alt="Logo" class="mini-logo">
+        <span class="mini-brand">ARQ. Ana Paula G</span>
+    </a>
+
+    <a href="#contacto" class="floating-pill pos-right visible" id="floatRight">
+        <span class="contact-text">CONTACTO</span>
+        <span class="status-dot"></span>
+    </a>
+
+    <main class="container all-projects-wrapper">
+      
+      <div class="section-header">
+        <div class="decorative-bar"></div>
+        <div>
+            <h2 class="section-title">ARCHIVO COMPLETO<span>.</span></h2>
+            <span class="section-subtitle">Selección de obras 2020 - 2025</span>
+        </div>
+      </div>
+  
+      <div class="projects-tabs">
+        <button class="tab-btn active" data-tab="arquitectura" data-btn-text="Mostrando Diseños">Diseño Arquitectónico</button>
+        <button class="tab-btn" data-tab="planimetria" data-btn-text="Mostrando Planos">Planimetría</button>
+        <button class="tab-btn" data-tab="investigacion" data-btn-text="Mostrando Tesis">Investigación Académica</button>
+      </div>
+  
+      <div class="projects-grid">
+        
+        <article class="project-card" data-category="arquitectura" data-id="arq-01">
+          <div class="card-image-wrapper">
+            <img class="card-img" src="img/proyecto1.4.png"/>
+            <div class="hover-floating-card">
+                <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Torre Abisal</h4></div>
+                <div class="hover-separator"></div>
+                <p class="hover-desc">Diseño vertical enfocado en la densidad sostenible de la metrópolis.</p>
+                <span class="hover-btn">VER PROYECTO</span>
+            </div>
+          </div>
+          <div class="card-footer"><div><h3 class="card-title">Torre Abisal</h3><p class="card-category">Ciudad Gótica</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+  
+        <article class="project-card" data-category="arquitectura" data-id="arq-02">
+          <div class="card-image-wrapper">
+            <img class="card-img" src="https://images.unsplash.com/photo-1499428665502-503f6c608263?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80"/>
+            <div class="hover-floating-card">
+                <div class="hover-header"><span class="hover-year">2021</span><h4 class="hover-title">Refugio Nocturno</h4></div>
+                <div class="hover-separator"></div>
+                <p class="hover-desc">Estructura efímera experimental en el desierto.</p>
+                <span class="hover-btn">VER PROYECTO</span>
+            </div>
+          </div>
+          <div class="card-footer"><div><h3 class="card-title">Refugio Nocturno</h3><p class="card-category">Desierto</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="arquitectura" data-id="arq-03">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1518005052357-e9871951f3a2?q=80&w=2069&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Casa de Sombra</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Residencia unifamiliar que juega con la luz natural y el concreto.</p>
+                    <span class="hover-btn">VER PROYECTO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Casa de Sombra</h3><p class="card-category">Residencial</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="arquitectura" data-id="arq-04">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Museo del Viento</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Espacio cultural diseñado para maximizar la ventilación cruzada.</p>
+                    <span class="hover-btn">VER PROYECTO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Museo del Viento</h3><p class="card-category">Cultural</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="arquitectura" data-id="arq-05">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1470723710355-171b443ad58d?q=80&w=2069&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2021</span><h4 class="hover-title">Pabellón Zero</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Propuesta ganadora para instalación temporal en espacio público.</p>
+                    <span class="hover-btn">VER PROYECTO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Pabellón Zero</h3><p class="card-category">Concurso</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="arquitectura" data-id="arq-06">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2024</span><h4 class="hover-title">Nexus Urbano</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Desarrollo de uso mixto para regeneración de zonas industriales.</p>
+                    <span class="hover-btn">VER PROYECTO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Nexus Urbano</h3><p class="card-category">Uso Mixto</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-01" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1555679427-1f6dfcce943b?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Corte A-A</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Detalle constructivo de la unión cimentación-muro.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Corte A-A</h3><p class="card-category">Detalle</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-02" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2089&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Planta Nivel 1</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Distribución espacial y circulaciones principales del complejo.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Planta Nivel 1</h3><p class="card-category">Distribución</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-03" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1581094794329-cd1361ddee2d?q=80&w=2112&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Axonométrica</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Despiece volumétrico y análisis de capas estructurales.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Axonométrica</h3><p class="card-category">Explosiva</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-04" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://plus.unsplash.com/premium_photo-1664303847960-586318f59035?q=80&w=1974&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Fachada Norte</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Estudio de elevación y comportamiento solar.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Fachada Norte</h3><p class="card-category">Elevación</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-05" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?q=80&w=1974&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Escalera H.</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Detalle técnico de núcleo de circulación vertical.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Escalera H.</h3><p class="card-category">Detalle</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="planimetria" data-id="plan-06" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1577086664693-894553052526?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2024</span><h4 class="hover-title">Masterplan</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Planificación urbana y zonificación general.</p>
+                    <span class="hover-btn">VER PLANO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Masterplan</h3><p class="card-category">Urbanismo</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="investigacion" data-id="inv-01" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2024</span><h4 class="hover-title">Habitar el Vacío</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Ensayo sobre los espacios residuales y la sombra.</p>
+                    <span class="hover-btn">LEER TESIS</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Habitar el Vacío</h3><p class="card-category">Ensayo</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="investigacion" data-id="inv-02" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=2070&auto=format&fit=crop"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Materialidad</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Investigación sobre texturas y envejecimiento.</p>
+                    <span class="hover-btn">LEER PAPER</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Materialidad</h3><p class="card-category">Investigación</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+        
+        <article class="project-card" data-category="investigacion" data-id="inv-03" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Teoría del Color</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Análisis de la psicología del color en espacios oscuros.</p>
+                    <span class="hover-btn">LEER PAPER</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Teoría del Color</h3><p class="card-category">Paper</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="investigacion" data-id="inv-04" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1544928147-79a2e746ad63?q=80"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2021</span><h4 class="hover-title">Brutalismo CR</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Recorrido histórico por la arquitectura local.</p>
+                    <span class="hover-btn">LEER HISTORIA</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Brutalismo CR</h3><p class="card-category">Historia</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="investigacion" data-id="inv-05" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2023</span><h4 class="hover-title">Botánica Urbana</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Integración de vegetación en alta densidad.</p>
+                    <span class="hover-btn">LEER TESIS</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Botánica Urbana</h3><p class="card-category">Tesis</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+        <article class="project-card" data-category="investigacion" data-id="inv-06" style="display: none;">
+            <div class="card-image-wrapper">
+                <img class="card-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80"/>
+                <div class="hover-floating-card">
+                    <div class="hover-header"><span class="hover-year">2022</span><h4 class="hover-title">Luz y Sombra</h4></div>
+                    <div class="hover-separator"></div>
+                    <p class="hover-desc">Percepción fenomenológica del espacio.</p>
+                    <span class="hover-btn">LEER ENSAYO</span>
+                </div>
+            </div>
+            <div class="card-footer"><div><h3 class="card-title">Luz y Sombra</h3><p class="card-category">Ensayo</p></div><span class="material-icons card-arrow">arrow_outward</span></div>
+        </article>
+
+      </div>
+  
+    </main>
+
+    <footer id="contacto" class="contact-footer reveal">
+    <h2>NOIR ARCH</h2>
+    <div class="contact-links">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anapaula.arquis@gmail.com" target="_blank">EMAIL</a>
+        
+        <a href="https://www.instagram.com/anapaula.arquis?igsh=MTN4OXBuZ3RhbGFpNQ==" target="_blank">INSTAGRAM</a>
+        
+        <a href="https://www.linkedin.com/in/ana-paula-gonzález-9ba703179" target="_blank">LINKEDIN</a>
+    </div>
+    <p class="copyright">© 2025. Creado en la bella oscuridad.</p>
+</footer>
+
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-jagged-bg"></div>
+        <div class="modal-content-box">
+            <button class="modal-close">&times;</button>
+            
+            <div class="modal-top-header">
+                <img src="img/logopau2.png" alt="Logo" class="modal-logo-left">
+                <h2 class="modal-title" id="mTitle">TÍTULO DEL PROYECTO</h2>
+            </div>
+
+            <div class="modal-split-layout" id="modalLayout">
+                <div class="modal-carousel-col">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="mCarouselTrack"></div>
+                        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+                        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+                        <div class="carousel-indicators" id="mIndicators"></div>
+                    </div>
+                </div>
+
+                <div class="modal-text-col" id="modalTextCol">
+                    <div class="modal-body-text">
+                        
+                        <div class="desc-scroll-area">
+                            <p id="mDesc">Descripción...</p>
+                        </div>
+
+                        <div class="info-footer-group">
+                            <h3 id="mSubtitle">Subtítulo</h3>
+                            <ul class="modal-specs">
+                                <li><strong>AÑO:</strong> <span id="mYear">2023</span></li>
+                                <li><strong>TIPO:</strong> <span id="mType">Tipo</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="btn-top" aria-label="Volver arriba">&#8593;</button>
+    
+   <script src="js.js"></script>
+</body>
+</html>

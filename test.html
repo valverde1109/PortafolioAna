@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR ARCH | Ana Paula Gonzalez</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styletest.css">
+</head>
+<body>
+
+    <div class="preloader" id="preloader">
+        <div class="loader-content">
+            <span class="loader-text">Cargando Portafolio</span>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <span class="loader-percentage">0%</span>
+        </div>
+    </div>
+    
+    <div class="cursor-light"></div>
+
+    <header class="main-header" id="mainHeader">
+        <div class="nav-brand">
+            <img src="img/logopau2.png" alt="Logo" class="nav-logo">
+            <span>Arc.&nbsp; Ana Paula G</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#about" class="nav-link">Resumen</a>
+            <a href="#proyectos-nuevos" class="nav-link">Proyectos</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+    </header>
+
+    <a href="#" class="floating-pill pos-left" id="floatLeft" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <img src="img/logopau2.png" alt="Logo" class="mini-logo">
+        <span class="mini-brand">Arq. Ana Paula G</span>
+    </a>
+
+    <a href="#contacto" class="floating-pill pos-right" id="floatRight">
+        <span class="contact-text">CONTACTO</span>
+        <span class="status-dot"></span>
+    </a>
+
+    <div class="static-background"></div>
+    <div class="bg-overlay"></div> 
+    <div class="bg-lines">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Portafolio de Arquitectura</p>
+            <h1>
+                <span class="reveal-text">Espacios</span><br>
+                <span class="reveal-text highlight-red">que Se Viven</span>
+            </h1>
+            <div class="manifesto">
+                <p>Donde la raíz se encuentra con el habitar. Una exploración de lo eterno en lo cotidiano.</p>
+                <p class="architect-name">// Arq. Ana Paula G.</p>
+            </div>
+        </div>
+
+       <div class="hero-image-wrapper">
+            <img src="img/anita foto.png" alt="Collage Abstracto">
+            <div class="hero-overlay-gradient"></div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span class="circle-icon"></span> 
+            SCROLL DETAIL
+        </div>
+    </section>
+
+    <main class="container">
+        
+        
+
+        <section id="about" class="about-section-azuki">
+            <div class="azuki-grid reveal">
+                <div class="azuki-graphic-col">
+                    <h2 class="vertical-title-huge">SOBRE MÍ</h2>
+                    <div class="layered-comp">
+                        <img src="img/anita perfil.png" alt="Ana Paula Gonzalez" class="base-image">
+                        <div class="red-overlay-block"></div>
+                        <div class="struct-line line-v"></div>
+                        <div class="struct-line line-h"></div>
+                    </div>
+                </div>
+
+                <div class="azuki-content-col">
+                    <div class="azuki-header">
+                        <span class="jap-subtitle">プロフィール // PERFIL A.P.G.</span>
+                        <h3>Ana Paula Gonzalez</h3>
+                    </div>
+                    <div class="thick-separator-red"></div>
+                    <div class="bio-paragraphs">
+                        <p><strong class="highlight-red">// ORIGEN &nbsp; </strong> Arquitecta egresada de la Universidad de Costa Rica. Mi trabajo surge de la curiosidad y de una postura responsable frente al diseño, entendiendo el aprendizaje constante como un proceso que construye conocimiento.</p>
+                        <p><strong class="highlight-red">// TÉCNICA &nbsp;</strong> Trabajo desde un equilibrio entre lo digital y lo manual. La construcción de representaciones físicas forman parte esencial de mi proceso, no solo como medios de comunicación, sino como herramientas para pensar, probar y materializar ideas.</p>
+                        <p><strong class="highlight-red">// VISIÓN &nbsp;</strong> Diseño arquitectura para ser usada, apropiada y vivída. Me interesa el diseño de mobiliario, los espacios públicos y la urbanización como escalas fundamentales de impacto cotidiano. Abordando cada proyecto de forma directa y colaborativa.</p>
+                    </div>
+                    <div class="tech-data-grid">
+                        <div class="data-box"><span class="data-label">EDAD</span><span class="data-value">26</span></div>
+                        <div class="data-box"><span class="data-label">BASE</span><span class="data-value">UCR/CR</span></div>
+                        <div class="data-box"><span class="data-label">Estatus</span><span class="data-value">LIC. ARQ</span></div>
+                    </div>
+                    <a href="#contacto" class="btn-azuki-red">INICIAR CONTACTO &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+      <section class="projects-section" id="proyectos-nuevos">
+        <div class="container">
+          
+          <div class="section-header">
+            <div class="decorative-bar"></div>
+            <h2 class="section-title">PROYECTOS<span>.</span></h2>
+            <span class="section-subtitle">In this glorious sadness</span>
+          </div>
+      
+          <div class="projects-tabs">
+            <button class="tab-btn active" data-tab="arquitectura" data-btn-text="Ver todos los diseños">Diseño Arquitectónico</button>
+            <button class="tab-btn" data-tab="planimetria" data-btn-text="Ver todos los planos">Planimetría</button>
+            <button class="tab-btn" data-tab="investigacion" data-btn-text="Leer investigaciones">Investigación Académica</button>
+          </div>
+      
+          <div class="projects-grid" id="gridContainer">
+          </div>
+      
+          <div class="view-all-wrapper">
+            <a href="proyectos.html" class="btn-view-all" id="dynamicBtn">
+              Ver todos los diseños +
+            </a>
+          </div>
+      
+        </div>
+      </section>
+
+        <footer id="contacto" class="contact-footer reveal">
+            <h2>NOIR ARCH</h2>
+            <div class="contact-links">
+                <a href="mailto:dark@architect.com">EMAIL</a>
+                <a href="#">INSTAGRAM</a>
+                <a href="#">LINKEDIN</a>
+            </div>
+            <p class="copyright">© 2025. Creado en la bella oscuridad.</p>
+        </footer>
+    </main>
+
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-jagged-bg"></div>
+        <div class="modal-content-box">
+            <button class="modal-close">&times;</button>
+            
+            <div class="modal-top-header">
+                <img src="img/logopau2.png" alt="Logo" class="modal-logo-left">
+                <h2 class="modal-title" id="mTitle">TÍTULO DEL PROYECTO</h2>
+            </div>
+
+            <div class="modal-split-layout" id="modalLayout">
+                <div class="modal-carousel-col">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="mCarouselTrack"></div>
+                        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+                        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+                        <div class="carousel-indicators" id="mIndicators"></div>
+                    </div>
+                </div>
+
+                <div class="modal-text-col" id="modalTextCol">
+                    <div class="modal-body-text">
+                        
+                        <div class="desc-scroll-area">
+                            <p id="mDesc">Descripción...</p>
+                        </div>
+
+                        <div class="info-footer-group">
+                            <h3 id="mSubtitle">Subtítulo</h3>
+                            <ul class="modal-specs">
+                                <li><strong>AÑO:</strong> <span id="mYear">2023</span></li>
+                                <li><strong>TIPO:</strong> <span id="mType">Tipo</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="btn-top" aria-label="Volver arriba">&#8593;</button>
+    
+   <script src="js.js"></script>
+</body>
+</html>

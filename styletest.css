@@ -1,0 +1,1531 @@
+/* === CONFIGURACIÓN GLOBAL ESTILO "NOIR" === */
+:root {
+    --color-bg: #030303;      
+    --color-red-vivid: #cf0000; 
+    --color-red-dark: #520000;  
+    --color-text-main: #e0e0e0;
+    --color-text-muted: #888888;
+    
+    --font-titles: 'Cinzel Decorative', cursive; 
+    --font-serif: 'Playfair Display', serif;     
+    --font-tech: 'Space Mono', monospace;        
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+body {
+    position: relative;
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-tech);
+    overflow-x: hidden;
+}
+
+/* === FONDO Y EFECTOS VISUALES === */
+.static-background {
+    position: absolute; 
+    top: 100vh;
+    bottom: 0;
+    left: 0; right: 0;
+    z-index: -5;
+    background-image: url('img/fondo1.png');
+    background-size: 1000px; 
+    background-repeat: repeat; 
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 1; 
+    filter: grayscale(100%) contrast(150%);
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, #000 90%);
+    z-index: -4;
+    pointer-events: none;
+}
+
+.bg-lines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10%;
+    z-index: -3;
+    pointer-events: none;
+}
+.line {
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* === CURSOR === */
+.cursor-light {
+    position: fixed;
+    width: 15px; height: 15px;
+    background-color: var(--color-red-vivid);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    box-shadow: 0 0 15px 2px var(--color-red-vivid);
+    mix-blend-mode: exclusion;
+    transition: width 0.2s, height 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.cursor-modal-active {
+    background-color: #ffffff !important;
+    box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.8) !important;
+    mix-blend-mode: normal !important;
+    z-index: 10001 !important;
+    width: 30px !important;
+    height: 30px !important;
+    border: 2px solid #000;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* =========================================
+   1. HEADER PRINCIPAL (Se oculta con scroll)
+   ========================================= */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    /* Mantenemos tu ajuste de delgadez */
+    padding: 0.8rem 3rem; 
+    font-family: var(--font-tech);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+
+    /* === CAMBIOS PARA HACERLA INVISIBLE === */
+    background: transparent;  /* Fondo totalmente transparente */
+    backdrop-filter: none;    /* Sin efecto borroso inicialmente */
+    border-bottom: 1px solid transparent; /* Sin borde */
+    
+    /* Agregamos 'background-color' y 'border-color' a la transición para que el cambio a negro sea suave */
+    transition: 
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        backdrop-filter 0.4s ease,
+        transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+        opacity 0.5s ease;
+}
+
+/* === NUEVO: EFECTO AL PASAR EL MOUSE (HOVER) === */
+.main-header:hover {
+    background: rgba(3, 3, 3, 0.95); /* Se pone negro casi sólido */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Aparece una línea sutil */
+    backdrop-filter: blur(10px); /* Vuelve el efecto vidrio */
+}
+
+/* Estado oculto (cuando bajas el scroll pasado el About) */
+.main-header.hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Marca con Logo */
+.nav-brand {
+    display: flex;
+    align-items: center; /* Esto define la línea central imaginaria */
+    gap: 15px; /* Espacio limpio entre logo y texto */
+    
+    font-family: var(--font-titles);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    height: 60px; /* Definimos una altura fija para estabilizar el centro */
+}
+
+.nav-logo {
+    /* Ajustamos el tamaño para que sea proporcional pero sin romper la línea */
+    height: 36px; 
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) invert(1);
+    transition: transform 0.3s ease;
+    
+    /* Quitamos los márgenes negativos verticales extremos */
+    margin: 0; 
+    /* Si quieres que el logo se salga un poco hacia arriba/abajo sin mover el texto: */
+    transform: scale(1.4); 
+}
+
+.nav-brand:hover .nav-logo {
+    transform: rotate(10deg);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-family: var(--font-tech);
+    font-size: 1rem;
+    color: var(--color-text-main);
+    text-transform: capitalize;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover { color: var(--color-red-vivid); }
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--color-red-vivid);
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* =========================================
+   2. ISLAS FLOTANTES (Se muestran con scroll)
+   ========================================= */
+
+/* Estilo base compartido */
+.floating-pill {
+    position: fixed;
+    /* Ajustamos el TOP para que coincida con la línea visual de la barra original */
+    top: 25px; 
+    z-index: 1000;
+    
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    border-radius: 50px;
+    
+    /* Padding equilibrado arriba/abajo para centrar el contenido */
+    padding: 10px 25px; 
+
+    display: flex;
+    align-items: center; /* ESTO ALINEA LOGO Y TEXTO EN LA MISMA LÍNEA */
+    gap: 12px;
+    
+    text-decoration: none;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-pill.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Isla Izquierda */
+.pos-left {
+    left: 40px;
+    transform: translateY(-150%);
+}
+.pos-left.visible { transform: translateY(0); }
+/* Efecto al pasar el mouse sobre la isla izquierda */
+
+.pos-left:hover .mini-brand {
+    color: var(--color-red-vivid);
+    transition: color 0.3s ease;
+}
+
+/* Opcional: Si quieres que el loguito pequeño también reaccione (ej. crezca un poquito) */
+.pos-left:hover .mini-logo {
+    transform: scale(1.1); /* Aumenta un 10% de tamaño */
+    transition: transform 0.3s ease;
+}
+
+.mini-logo {
+    /* Altura controlada */
+    height: 35px; 
+    width: auto;
+    filter: invert(1);
+    
+    /* IMPORTANTE: Eliminamos los márgenes negativos caóticos */
+    margin: 0; 
+    
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.mini-brand { 
+    /* Ajustamos la fuente para que no varíe tanto de la original */
+    font-family: 'Cinzel Decorative', cursive; 
+    font-size: 0.9rem; /* Un poco más grande para igualar visualmente a la barra original */
+    color: #fff; 
+    line-height: 1; /* Ayuda al centrado exacto */
+    padding-top: 2px; /* Pequeño ajuste visual óptico */
+}
+/* Isla Central */
+.pos-center {
+    left: 50%;
+    transform: translate(-50%, -150%);
+}
+.pos-center.visible { transform: translate(-50%, 0); }
+
+.island-links { display: flex; gap: 15px; align-items: center; }
+.island-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: #aaa;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.island-links a:hover { color: var(--color-red-vivid); }
+.slash { color: #444; font-size: 0.7rem; }
+
+/* Isla Derecha */
+.pos-right {
+    right: 40px;
+    text-decoration: none;
+    transform: translateY(-150%);
+}
+.pos-right.visible { transform: translateY(0); }
+
+.contact-text { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: #fff; font-weight: bold; }
+.pos-right:hover .contact-text { color: var(--color-red-vivid); }
+.status-dot {
+    width: 8px; height: 8px;
+    background-color: #0f0;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #0f0;
+    animation: blink 2s infinite;
+}
+@keyframes blink { 50% { opacity: 0.5; } }
+
+
+/* =========================================
+   SECCIÓN HERO
+   ========================================= */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-subtitle {
+    font-family: var(--font-tech);
+    color: var(--color-red-vivid);
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: var(--font-titles);
+    font-size: clamp(2.5rem, 6vw, 6rem); 
+    line-height: 1.1;
+    color: #fff;
+    z-index: 10;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.highlight-red {
+    color: var(--color-red-vivid);
+    text-shadow: 0 0 20px rgba(207, 0, 0, 0.5);
+}
+
+.manifesto {
+    margin-top: 2rem;
+    
+    /* ESTAS SON LAS LÍNEAS QUE FALTABAN PARA CENTRAR: */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    /* ----------------------------------------------- */
+
+    max-width: 450px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: #ccc;
+    position: relative;
+    z-index: 10;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.architect-name {
+    margin-top: 1rem;
+    font-family: var(--font-tech);
+    color: var(--color-red-vivid);
+    font-style: normal;
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    opacity: 0.5;
+    mix-blend-mode: luminosity; 
+}
+
+.hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay-gradient {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 80%; 
+    background: linear-gradient(to top, var(--color-bg), transparent);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem; right: 3rem;
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
+    color: var(--color-red-vivid);
+    display: flex; align-items: center; gap: 10px;
+}
+.circle-icon {
+    width: 10px; height: 10px;
+    border: 1px solid var(--color-red-vivid);
+    border-radius: 50%;
+}
+
+/* =========================================
+   SECCIÓN SOBRE MÍ (ESTILO AZUKI)
+   ========================================= */
+.about-section-azuki {
+    padding-top: 3rem; 
+    padding-bottom: 10rem;
+    position: relative;
+    background-color: transparent;
+    overflow: hidden; 
+}
+
+.azuki-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+}
+
+.azuki-graphic-col { position: relative; display: flex; align-items: center; }
+
+.vertical-title-huge {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-titles);
+    font-size: clamp(4rem, 10vw, 8rem);
+    color: var(--color-text-main);
+    line-height: 0.8;
+    text-transform: uppercase;
+    position: absolute;
+    left: -2rem;
+    z-index: 0;
+    opacity: 0.1;
+}
+
+.layered-comp {
+    position: relative; width: 100%; height: 500px; z-index: 1;
+    margin-left: 3rem;
+}
+
+.base-image {
+    width: 90%; height: 90%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(110%);
+    position: absolute; top: 0; left: 0;
+    border: 2px solid var(--color-text-main);
+    z-index: 1;
+}
+
+.red-overlay-block {
+    position: absolute; bottom: 0; right: 0;
+    width: 70%; height: 60%;
+    background-color: var(--color-red-vivid);
+    opacity: 0.7; mix-blend-mode: multiply;
+    z-index: 2;
+    border: 2px solid var(--color-red-vivid);
+}
+
+.struct-line { position: absolute; background: var(--color-text-main); z-index: 3; }
+.line-v { width: 4px; height: 120%; top: -10%; right: 20%; }
+.line-h { height: 4px; width: 60%; bottom: 20%; right: -10%; }
+
+.azuki-content-col {
+    padding: 3rem 3rem;
+    border-left: 4px solid var(--color-text-main);
+    background-color: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jap-subtitle {
+    font-family: var(--font-tech);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.azuki-content-col h3 {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--color-text-main);
+    line-height: 1;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.thick-separator-red {
+    width: 100px; height: 8px;
+    background: var(--color-red-vivid);
+    margin: 2rem 0;
+}
+
+.bio-paragraphs p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text-main);
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.tech-data-grid {
+    display: flex; gap: 2rem;
+    margin-top: 3rem; margin-bottom: 3rem;
+    border-top: 2px solid var(--color-text-main);
+    padding-top: 1.5rem;
+}
+
+.data-box { display: flex; flex-direction: column; font-family: var(--font-tech); }
+.data-label { font-size: 0.7rem; color: var(--color-text-muted); font-weight: bold; }
+.data-value { font-size: 1.2rem; color: var(--color-red-vivid); font-weight: bold; }
+
+.btn-azuki-red {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--color-text-main);
+    color: var(--color-bg);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: var(--font-tech);
+    transition: all 0.3s;
+    border: 3px solid var(--color-text-main);
+}
+.btn-azuki-red:hover {
+    background: var(--color-red-vivid);
+    border-color: var(--color-red-vivid);
+    color: #fff;
+    transform: translateX(10px);
+}
+
+/* =========================================
+   SECCIÓN GALERÍA
+   ========================================= 
+.gallery-section { padding: 5rem 0 10rem; }
+
+.gallery-header {
+    text-align: left;
+    margin-bottom: 6rem;
+    border-left: 4px solid var(--color-red-vivid);
+    padding-left: 2rem;
+}
+
+.section-title { font-size: 4rem; font-family: var(--font-serif); }
+.red-dot { color: var(--color-red-vivid); }
+.gallery-subtitle { font-family: var(--font-tech); color: var(--color-text-muted); }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8rem 2rem;
+    align-items: start;
+}
+
+.p1 { grid-column: 2 / span 5; }
+.p2 { grid-column: 8 / span 4; margin-top: 150px; }
+.p3 { grid-column: 1 / span 4; }
+.p4 { grid-column: 6 / span 6; margin-top: 100px; }
+
+.project-item { position: relative; }
+.project-link { text-decoration: none; display: block; }
+
+.image-wrapper {
+    position: relative; height: 500px; 
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    filter: grayscale(100%) contrast(120%);
+    transition: all 0.4s ease;
+    border: 1px solid #333;
+}
+
+.project-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--color-red-vivid); opacity: 0;
+    mix-blend-mode: multiply; transition: opacity 0.4s ease;
+}
+
+.project-num {
+    position: absolute; top: -20px; right: -20px;
+    font-family: var(--font-tech); font-size: 4rem;
+    color: rgba(255,255,255,0.1); font-weight: bold; z-index: 2;
+    transition: color 0.4s;
+}
+
+.project-info {
+    margin-top: 1rem; border-top: 1px solid #333; padding-top: 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.project-info h3 { font-family: var(--font-serif); font-size: 1.5rem; color: #fff; font-weight: normal; }
+.project-info p { font-family: var(--font-tech); font-size: 0.7rem; color: var(--color-red-vivid); text-transform: uppercase; }
+
+.project-link:hover .image-wrapper { filter: grayscale(0%) contrast(90%); border-color: var(--color-red-vivid); transform: translate(-4px, -4px); box-shadow: 12px 12px 0 rgba(0,0,0,0.1); }
+.project-link:hover .project-overlay { opacity: 0; }
+.project-link:hover .project-num { color: var(--color-red-vivid); }
+
+*/
+.projects-section {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+  background-color: var(--color-bg); /* Fondo Negro */
+  position: relative;
+  /* Borde superior sutil para separar secciones */
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Header de Sección */
+.section-header {
+  display: flex;
+  flex-direction: column; /* Móvil primero */
+  align-items: flex-start;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.decorative-bar {
+  display: none; /* Se activa en desktop */
+  width: 4px;
+  height: 50px;
+  background-color: var(--color-red-vivid);
+  margin-right: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-titles);
+  font-size: 3rem; 
+  line-height: 1;
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.section-title .dot { color: var(--color-red-vivid); }
+
+.section-subtitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-tech); /* Fuente estilo código */
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   TABS FLOTANTES (ESTILO ISLA)
+   ========================================= */
+
+ .projects-tabs {
+  /* 1. POSICIONAMIENTO */
+  position: sticky; 
+  top: 25px; /* AJUSTE: Ahora coincide exacto con las islas laterales (antes 30px) */
+  z-index: 100;
+  
+  /* 2. ESTILO VISUAL */
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  border-radius: 50px;
+  
+  /* 3. TAMAÑO Y CENTRADO */
+  width: fit-content;
+  max-width: 95%;
+  margin: 0 auto 4rem auto;
+  
+  /* 4. AJUSTE DE RELLENO (PADDING) */
+  /* AJUSTE: Bajamos de 15px a 10px arriba/abajo para igualar el grosor de las islas laterales */
+  padding: 10px 30px; 
+  
+  /* 5. ALINEACIÓN INTERNA */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center; /* Asegura que el texto esté centrado verticalmente */
+  gap: 1.5rem;
+}
+
+/* Ajuste de los botones para que se vean bien dentro de la isla */
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 0.85rem; /* Un pelín más pequeño para que quepa bien */
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 5px 0; /* Reducimos padding para ajustar a la isla */
+  margin: 0;
+  transition: all 0.3s ease;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid transparent; /* Mantenemos tu indicador de borde */
+}
+
+.tab-btn:hover {
+  color: #fff;
+}
+
+.tab-btn.active {
+  color: var(--color-red-vivid) !important;
+  border-bottom: 2px solid var(--color-red-vivid);
+  font-weight: bold;
+}
+
+/* Ajuste para móviles: Si es muy estrecho, permitimos scroll horizontal o stack */
+@media (max-width: 600px) {
+    .projects-tabs {
+        top: 20px;
+        padding: 10px 20px;
+        border-radius: 20px; /* Menos redondo en móvil para aprovechar espacio */
+        width: 90%;
+        gap: 1rem;
+    }
+    .tab-btn {
+        font-size: 0.75rem;
+    }
+}
+
+/* Grid de Proyectos */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  min-height: 500px; /* Evita saltos bruscos de altura */
+}
+
+/* =========================================
+   CUADRO FLOTANTE DE PROYECTO (HOVER)
+   ========================================= */
+
+.hover-floating-card {
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    /* Centrado absoluto y estado inicial (invisible y un poco más pequeño) */
+    transform: translate(-50%, -40%) scale(0.95); 
+    
+    width: 85%; /* No ocupa todo el ancho para parecer un cuadro "separado" */
+    max-width: 300px;
+    padding: 25px;
+    
+    /* Estilo NOIR: Fondo negro, borde sutil */
+    background: #050505;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    
+    opacity: 0; /* Oculto por defecto */
+    pointer-events: none; /* Para que no moleste si no se ve */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Efecto al pasar el mouse sobre la imagen */
+.card-image-wrapper:hover .hover-floating-card {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1); /* Se coloca en el centro exacto */
+    pointer-events: all;
+    border-color: var(--color-red-vivid); /* El borde se ilumina rojo */
+}
+
+/* --- Elementos internos del cuadro --- */
+
+.hover-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.hover-year {
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    color: var(--color-red-vivid);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hover-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: #fff;
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.hover-separator {
+    width: 30px;
+    height: 2px;
+    background-color: #333;
+    margin: 15px 0;
+    transition: width 0.4s ease;
+}
+/* El separador crece al hacer hover */
+.card-image-wrapper:hover .hover-separator { width: 60px; background-color: var(--color-red-vivid); }
+
+.hover-desc {
+    font-family: var(--font-tech);
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.hover-btn {
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
+    color: #fff;
+    background: transparent;
+    border: 1px solid #fff;
+    padding: 8px 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.hover-btn:hover {
+    background: var(--color-red-vivid);
+    border-color: var(--color-red-vivid);
+    color: #000;
+    font-weight: bold;
+}
+
+/* Tarjetas (Estilo Oscuro) */
+.project-card {
+  position: relative;
+  cursor: pointer;
+ 
+}
+
+/* Animación de entrada para el filtrado */
+.project-card.fade-in {
+    animation: fadeInCard 0.6s ease forwards;
+}
+@keyframes fadeInCard {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: #111;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.3s ease;
+}
+
+.project-card:hover .card-image-wrapper {
+  border-color: var(--color-red-vivid);
+}
+
+/* Badge (Etiqueta superior izq) */
+.card-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  z-index: 20; display: flex; align-items: center; gap: 0.5rem;
+}
+
+.icon-circle {
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex; align-items: center; justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+.icon-circle .material-icons { color: #fff; font-size: 0.8rem; }
+
+.badge-text {
+  padding: 0.3rem 0.8rem;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  font-size: 0.7rem;
+  color: #fff;
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Número Gigante */
+.card-number {
+  position: absolute; top: 0.5rem; right: 1rem;
+  font-size: 4rem; font-weight: bold;
+  font-family: var(--font-titles);
+  color: #fff; opacity: 0.1;
+  transition: opacity 0.3s, color 0.3s;
+  z-index: 10;
+}
+.project-card:hover .card-number { opacity: 0.8; color: var(--color-red-vivid); }
+
+/* Imagen */
+.card-img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) contrast(110%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+.project-card:hover .card-img {
+  filter: grayscale(0%) contrast(100%);
+  transform: scale(1.03);
+}
+
+/* Footer de la tarjeta */
+.card-footer {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-family: var(--font-serif);
+  color: #fff;
+  margin: 0;
+  transition: color 0.3s;
+}
+.project-card:hover .card-title { color: var(--color-red-vivid); }
+
+.card-category {
+  font-size: 0.8rem;
+  font-family: var(--font-tech);
+  color: var(--color-text-muted);
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+
+.card-arrow {
+  color: var(--color-text-muted);
+  transition: all 0.3s;
+}
+.project-card:hover .card-arrow {
+  color: var(--color-red-vivid);
+  transform: translate(3px, -3px);
+}
+
+/* Botón Ver Todos */
+.view-all-wrapper { margin-top: 5rem; text-align: center; }
+
+.btn-view-all {
+  background: none;
+  font-size: 1rem;
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-text-muted);
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-view-all:hover {
+  color: var(--color-red-vivid);
+  border-bottom-color: var(--color-red-vivid);
+  letter-spacing: 3px;
+}
+
+/* Media Queries Desktop */
+@media (min-width: 768px) {
+  .section-header { flex-direction: row; align-items: center; }
+  .decorative-bar { display: block; }
+  .section-subtitle { margin-left: 1.5rem; margin-top: 0; }
+  
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+  .card-offset { margin-top: 6rem; }
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.contact-footer {
+    border-top: 1px solid #333; padding: 4rem 0;
+    text-align: center; background: #050505;
+}
+.contact-footer h2 { font-family: var(--font-titles); font-size: 3rem; margin-bottom: 2rem; }
+.contact-links { display: flex; justify-content: center; gap: 3rem; margin-bottom: 3rem; }
+.contact-links a { color: var(--color-text-muted); text-decoration: none; font-family: var(--font-tech); font-size: 0.9rem; transition: color 0.3s; }
+.contact-links a:hover { color: var(--color-red-vivid); }
+.copyright { color: #444; font-size: 0.7rem; }
+
+/* =========================================
+   MODAL
+   ========================================= */
+.modal-top-header {
+    display: flex;
+    flex-direction: row;       /* Lado a lado (Logo Izq, Texto Der) */
+    align-items: center;       /* LA CLAVE: Alineación vertical perfecta (línea imaginaria) */
+    justify-content: center;   /* Centra todo el grupo en el medio del modal */
+    
+    gap: 20px;                 /* Espacio entre el logo y el texto */
+    width: 100%;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-logo-left {
+    height: 60px;              /* Altura fija */
+    width: auto;
+    margin: 0;                 /* Quitamos márgenes para que Flexbox controle la posición */
+    display: block;
+    filter: invert(1);
+    opacity: 1;
+}
+
+.modal-title {
+    margin: 0;                 /* Sin márgenes externos */
+    line-height: 1;            /* Reduce la altura de línea para que el texto no "flote" */
+    text-align: left;
+    font-family: var(--font-tech);
+    font-size: 2.2rem;
+    color: #fff;
+    text-transform: uppercase;
+    
+    /* TRUCO VISUAL: A veces las fuentes mayúsculas se ven un poco bajas. 
+       Usa este padding para subirlas o bajarlas píxel por píxel si es necesario */
+    padding-top: 6px; 
+}
+
+/* Ajuste para celulares (opcional, para que no se rompa si el título es muy largo) */
+@media (max-width: 600px) {
+    .modal-top-header {
+        flex-direction: column; /* En pantallas muy chicas, uno arriba del otro */
+        gap: 10px;
+    }
+    .modal-title {
+        text-align: center;
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================
+   AJUSTE DE TEXTO (Info Abajo)
+   ========================================= */
+
+.modal-body-text {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* La descripción ahora va arriba y ocupa el espacio disponible */
+.desc-scroll-area {
+    flex-grow: 1; 
+    margin-bottom: 2rem;
+    order: 1; /* Visualmente primero */
+}
+
+/* Contenedor para la info que va abajo */
+.info-footer-group {
+    order: 2; /* Visualmente al final */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    margin-top: auto; /* Se empuja hacia abajo si sobra espacio */
+}
+
+.info-footer-group h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--color-red-vivid);
+    margin-bottom: 0.3rem;
+}
+
+.modal-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem; /* Menos espacio entre items */
+    
+    /* CAMBIO: De 0.8rem a 0.7rem */
+    font-size: 0.7rem; 
+    
+    color: #666;
+    font-family: var(--font-tech);
+}
+.modal-content-box {
+    background: #050505; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    padding: 3rem;
+    max-width: 1200px; /* ANTES ERA 700px, AHORA ES MÁS AMPLIO */
+    width: 95%; 
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    transform: translateY(50px); opacity: 0; transition: all 0.5s ease 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo separador */
+
+.modal-logo-separator {
+    display: block;
+    height: 40px; /* Ajusta este tamaño según tu logo */
+    width: auto;
+    margin: 0 auto 2rem auto;
+    filter: invert(1); /* Si tu logo es negro, esto lo vuelve blanco. Quítalo si ya es blanco. */
+    opacity: 0.8;
+}
+
+/* Layout Flex: Izquierda Imagen / Derecha Texto */
+.modal-split-layout {
+    display: flex;
+    gap: 2rem; 
+    align-items: center;
+    /* Mantenemos una buena altura para que la imagen se luzca */
+    width: 100%; 
+}
+
+/* Columna Carrusel (Imagen) */
+/* =========================================
+   MODAL 
+   ========================================= */
+
+/* 1. EL FONDO OSCURO (ESTO FALTABA) */
+.modal-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9); /* Fondo bien oscuro */
+    z-index: 10000;
+    opacity: 0; 
+    pointer-events: none; /* Para que no bloquee clicks cuando está oculto */
+    transition: opacity 0.4s ease;
+    
+    /* Para centrar la caja del modal */
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    padding: 20px; /* Margen para que no toque bordes en celular */
+}
+
+/* Cuando se activa con JS */
+.modal-overlay.active { 
+    opacity: 1; 
+    pointer-events: all; 
+}
+
+/* 2. LA CAJA DEL CONTENIDO */
+.modal-content-box {
+    background: #050505; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    padding: 3rem;
+    max-width: 1200px; /* Ancho máximo amplio */
+    width: 100%; 
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    
+    /* Animación de entrada */
+    transform: translateY(50px); 
+    opacity: 0; 
+    transition: all 0.5s ease 0.2s;
+    
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Para que no sea más alto que la pantalla */
+    overflow-y: auto; /* Scroll interno si es necesario en laptops pequeñas */
+}
+
+.modal-overlay.active .modal-content-box {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Botón de cerrar */
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.3s;
+    line-height: 1;
+}
+.modal-close:hover { color: var(--color-red-vivid); }
+
+.modal-title {
+    font-family: var(--font-titles);
+    color: #fff;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* Logo separador */
+.modal-logo-separator {
+    display: block;
+    height: 100px; 
+    width: auto;
+    margin: 0 auto 2rem auto;
+    filter: invert(1); 
+    opacity: 0.8;
+}
+
+/* Layout Flex: Izquierda Imagen / Derecha Texto */
+.modal-split-layout {
+    display: flex;
+    gap: 3rem;
+    align-items: stretch;
+    min-height: 400px;
+}
+
+/* Columna Carrusel (Imagen) */
+ .modal-carousel-col {
+    flex: 8; /* Antes era 6. Sube a 7.5 para que sea enorme */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+ }
+ .modal-text-col {
+    flex: 2.5; /* Antes era 4. Baja a 2.5 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.5s ease;
+    padding-left: 1rem; /* Un pequeño aire extra */
+}
+
+.carousel-container {
+    width: 100%;
+    
+    /* CAMBIO IMPORTANTE: Proporción Cine (16:9) */
+    aspect-ratio: 16 / 9; 
+    
+    /* CAMBIO: Quitamos height: 100% y min-height */
+    height: auto;
+    flex-grow: 0;
+    
+    position: relative;
+    border: 1px solid #333;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: grab;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    flex-shrink: 0;
+}
+
+/* Botones del carrusel */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 5;
+    transition: background 0.3s;
+}
+.carousel-btn:hover { background: var(--color-red-vivid); }
+.prev { left: 0; }
+.next { right: 0; }
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+.dot {
+    width: 8px; height: 8px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.dot.active { background: var(--color-red-vivid); transform: scale(1.2); }
+
+
+/* Columna Texto */
+.modal-text-col {
+    flex: 2; /* El 20% del ancho */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.5s ease;
+    padding-left: 1rem; /* Un poco de aire */
+    min-width: 0; 
+}
+
+/* ESTADO CENTRADO (Cuando no hay texto) */
+.modal-split-layout.center-mode .modal-text-col {
+    display: none; 
+}
+.modal-split-layout.center-mode .modal-carousel-col {
+    flex: 1; 
+}
+
+/* Textos */
+.modal-body-text h3 {
+    font-family: var(--font-serif);
+    color: var(--color-red-vivid);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.modal-specs {
+    list-style: none;
+    padding: 0; margin: 0 0 2rem 0;
+    display: flex; gap: 2rem;
+    font-family: var(--font-tech);
+    font-size: 0.8rem; color: #666;
+    border-bottom: 1px solid #333;
+    padding-bottom: 1rem;
+}
+.modal-specs strong { color: #fff; }
+
+.desc-scroll-area {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.desc-scroll-area p {
+    font-family: var(--font-tech);
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 0.8rem;
+    text-align: justify; 
+    padding-right: 10px;
+}
+.desc-scroll-area::-webkit-scrollbar { width: 4px; }
+.desc-scroll-area::-webkit-scrollbar-thumb { background: var(--color-red-dark); }
+/* =========================================
+   CONTROLES DE ZOOM Y ARRASTRE (TIPO MAPA)
+   ========================================= */
+.zoom-controls {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 20; 
+}
+
+/* Estilo de los botones */
+.zoom-btn {
+    width: 30px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.6); /* Oscuro semitransparente */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 1.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+    padding-bottom: 5px; /* Ajuste visual del texto */
+}
+
+.zoom-btn:hover {
+    background: var(--color-red-vivid);
+    border-color: var(--color-red-vivid);
+    transform: scale(1.1);
+}
+
+/* --- CURSORES INTERACTIVOS --- */
+
+/* 1. Estado Normal: Manita abierta (invita a agarrar) */
+.carousel-container {
+    cursor: grab; 
+    overflow: hidden; /* Importante para que la imagen no se salga */
+}
+
+/* 2. Estado Arrastrando: Manita cerrada (agarrando) */
+.carousel-container.grabbing {
+    cursor: grabbing;
+}
+
+/* La imagen debe moverse rápido sin delay cuando arrastras */
+.carousel-slide {
+    transform-origin: center center;
+    /* Usamos will-change para que sea suave como mantequilla */
+    will-change: transform; 
+    /* Transición solo para el zoom, no para el movimiento (para que no se sienta 'gomoso') */
+    transition: transform 0.1s ease-out; 
+}
+
+/* Cuando estamos arrastrando, quitamos la transición para que siga al mouse al instante */
+.carousel-container.grabbing .carousel-slide {
+    transition: none;
+}
+
+/* Móvil */
+@media (max-width: 900px) {
+    .modal-split-layout { flex-direction: column; }
+    .carousel-container { height: 300px; min-height: 300px; }
+    .modal-content-box { padding: 1.5rem; }
+    .modal-text-col { margin-top: 2rem; }
+}
+/* === BOTÓN VOLVER ARRIBA === */
+.btn-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 50px; height: 50px;
+    background-color: var(--color-bg); border: 2px solid var(--color-red-vivid); color: var(--color-red-vivid);
+    font-size: 1.5rem; cursor: pointer; z-index: 900;
+    transition: all 0.3s ease; opacity: 0; pointer-events: none; transform: translateY(20px);
+    box-shadow: 4px 4px 0 var(--color-text-main);
+}
+.btn-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+.btn-top:hover { background-color: var(--color-red-vivid); color: #fff; box-shadow: 2px 2px 0 var(--color-text-main); transform: translateY(-2px); }
+
+/* === PRELOADER === */
+.preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #e8ecef; z-index: 99999;
+    display: flex; justify-content: center; align-items: center;
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.preloader.finish { transform: translateY(-100%); }
+.loader-content { text-align: center; width: 300px; }
+.loader-text { font-family: var(--font-tech); color: var(--color-red-vivid); letter-spacing: 2px; font-size: 0.8rem; display: block; margin-bottom: 10px; }
+.loader-bar { width: 100%; height: 2px; background: rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+.loader-progress { width: 0%; height: 100%; background: var(--color-red-vivid); transition: width 0.2s; }
+.loader-percentage { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--color-text-main); font-size: 3rem; font-weight: bold; display: block; margin-top: 10px; }
+
+/* === MARQUEE === */
+.marquee-container {
+    width: 100%; background: #963c3c; color: #fff; padding: 1rem 0;
+    overflow: hidden; white-space: nowrap; position: relative; z-index: 5;
+    transform: rotate(-2deg); margin: 4rem 0; border-top: 2px solid var(--color-text-main); border-bottom: 2px solid var(--color-text-main);
+}
+.marquee-track { display: inline-block; animation: marquee 30s linear infinite; }
+.marquee-track span { font-family: var(--font-tech); font-size: 1.5rem; font-weight: bold; margin-right: 2rem; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* === REVEAL === */
+.reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .azuki-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .azuki-graphic-col { margin-bottom: 2rem; justify-content: center; }
+    .vertical-title-huge { display: none; }
+    .layered-comp { margin-left: 0; height: 400px; }
+    .azuki-content-col { border-left: none; border-top: 4px solid var(--color-text-main); padding-left: 0; padding-top: 2rem; }
+    .floating-pill { padding: 8px 15px; }
+    .pos-center { display: none; /* Ocultar menú central en móviles para ahorrar espacio */ }
+    .pos-left { left: 20px; }
+    .pos-right { right: 20px; }
+}
+@media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: 1fr; gap: 4rem; }
+    .p1, .p2, .p3, .p4 { grid-column: auto; margin-top: 0; }
+    .main-header { flex-direction: column; gap: 1rem; }
+    .modal-content-box { padding: 2rem; }
+    .modal-jagged-bg { width: 300px; height: 300px; }
+}
+
+
+
+/* =======================================================
+   EXCEPCIONES PARA PROYECTOS.HTML
+   ======================================================= */
+.all-projects-wrapper {
+    padding-top: 180px !important;
+}
+
+/* Forzar que el nav flotante se vea siempre en esta página */
+body:has(.all-projects-wrapper) .floating-pill {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* =========================================
+   FONDO ESPECÍFICO PARA PROYECTOS
+   ========================================= */
+.bg-proyectos {
+    /* Reemplaza la URL por la opción A, B o C que prefieras */
+    background-image: url(img/fondoproyectos.png) !important;
+    
+    /* Ajustes para que se vea bien */
+    background-position: center center !important;
+    background-size: cover !important;
+    background-attachment: fixed !important; /* Efecto Parallax fijo */
+    opacity: 0.4 !important; /* Un poco más oscuro para que el texto resalte */
+}
